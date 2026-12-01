@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GymStart · Ejercicios para principiantes</title>
+  <meta name="description" content="Aplicación web para principiantes de gimnasio: rutinas de cuerpo completo, ejercicios explicados paso a paso, temporizador de descanso, IMC e historial.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" class="logo">
+      <span>GymStart</span>
+    </div>
+    <div class="topbar-acciones">
+      <button id="btn-instalar" class="btn btn-sm hidden">⬇ Instalar app</button>
+      <button id="btn-tema" class="icon-btn" aria-label="Cambiar tema claro/oscuro">🌙</button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- 1. Inicio (se dibuja con JavaScript) -->
+    <section id="inicio" class="pantalla activa"></section>
+
+    <!-- 2. Rutinas (se dibuja con JavaScript) -->
+    <section id="rutinas" class="pantalla"></section>
+
+    <!-- 3. Catálogo de ejercicios -->
+    <section id="ejercicios" class="pantalla">
+      <h1>Ejercicios</h1>
+      <p class="sub">Toca un ejercicio para ver cómo hacerlo paso a paso, los errores comunes y anotar el peso que usas.</p>
+      <input type="search" id="buscar" class="input" placeholder="🔍 Buscar ejercicio, músculo o equipo…" autocomplete="off">
+      <div class="chips" id="chips-grupo"></div>
+      <div class="grid" id="grid-ejercicios"></div>
+    </section>
+
+    <!-- 4. Temporizador de descanso -->
+    <section id="timer" class="pantalla">
+      <h1>Temporizador de descanso</h1>
+      <p class="sub">Descansa entre series: 60 – 90 s para la mayoría de ejercicios, 2 min si te sientes muy cansado. Al terminar suena una alarma.</p>
+
+      <div class="timer-wrap">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+          <circle id="t-ring" class="ring-fg" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div id="t-num" class="t-num">1:30</div>
+      </div>
+
+      <div class="chips centrado">
+        <button class="chip" data-preset="30">30 s</button>
+        <button class="chip" data-preset="60">60 s</button>
+        <button class="chip activa" data-preset="90">90 s</button>
+        <button class="chip" data-preset="120">2 min</button>
+        <button class="chip" data-preset="180">3 min</button>
+      </div>
+
+      <label class="campo centrado">Otro tiempo (segundos)
+        <input type="number" id="t-custom" class="input" min="5" max="600" placeholder="45">
+      </label>
+
+      <div class="acciones">
+        <button class="btn btn-primario btn-lg" id="t-start">Iniciar</button>
+        <button class="btn" id="t-reset">Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- 5. Salud y progreso -->
+    <section id="salud" class="pantalla">
+      <h1>Salud y progreso</h1>
+
+      <div class="card">
+        <h2>Tu perfil</h2>
+        <label class="campo">Nombre
+          <input id="p-nombre" class="input" placeholder="¿Cómo te llamas?" maxlength="30">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Índice de masa corporal (IMC)</h2>
+        <div class="fila">
+          <label class="campo">Peso (kg)
+            <input id="p-peso" type="number" class="input" min="30" max="250" step="0.1" placeholder="70">
+          </label>
+          <label class="campo">Altura (cm)
+            <input id="p-altura" type="number" class="input" min="120" max="230" placeholder="170">
+          </label>
+        </div>
+        <div id="imc-res" class="imc-res"></div>
+        <div id="agua-res" class="agua"></div>
+      </div>
+
+      <div class="card">
+        <h2>Historial de entrenamientos</h2>
+        <div id="historial"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tus datos</h2>
+        <p class="texto2">Todo se guarda únicamente en este dispositivo (LocalStorage del navegador). Nada se envía a internet.</p>
+        <button class="btn btn-peligro" id="btn-borrar">Borrar todos mis datos</button>
+      </div>
+
+      <p class="creditos">GymStart · Aplicación Web (PWA) · HTML5, CSS3 y JavaScript · UTP 2026</p>
+    </section>
+
+  </main>
+
+  <!-- Navegación inferior -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button data-ir="inicio" class="activa">
+      <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button data-ir="rutinas">
+      <svg viewBox="0 0 24 24"><path d="M9 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4zM19 5h-4v14h4a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM9 12h6M2 9v6M22 9v6"/></svg>
+      <span>Rutinas</span>
+    </button>
+    <button data-ir="ejercicios">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Ejercicios</span>
+    </button>
+    <button data-ir="timer">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+      <span>Timer</span>
+    </button>
+    <button data-ir="salud">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+      <span>Salud</span>
+    </button>
+  </nav>
+
+  <!-- Ventana de detalle de ejercicio -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-caja" id="modal-contenido"></div>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
